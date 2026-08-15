@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>😹HAYOLO LAGI NGAPAIN😹</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: { colors: { hijau: '#39FF14', latar: '#000' } }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+        body {
+            background: #000; min-height: 100vh; overflow-x: hidden;
+            font-family: 'Courier New', monospace; color: #eee;
+            position: relative;
+        }
+
+        /* === Latar Matriks Hijau === */
+        #kanvasHujan {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; opacity: 0.15; pointer-events: none;
+        }
+
+        /* === Kanvas Emoji: Paling Depan === */
+        #kanvasEmoji {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 99999; pointer-events: none;
+        }
+
+        /* === Garis Pemindai === */
+        .scanline {
+            position: absolute; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, #39FF14, transparent);
+            animation: scan 2s linear infinite; opacity: 0.6; z-index: 3;
+        }
+        @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+
+        /* === Layar Kunci === */
+        #layarKunci {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+            display: flex; align-items: center; justify-content: center; z-index: 9998;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+        #layarKunci.selesai { opacity: 0; visibility: hidden; }
+
+        .bingkai {
+            border: 2px solid #39FF14; border-radius: 12px;
+            box-shadow: 0 0 25px rgba(57,255,20,0.4);
+            background: rgba(0,0,0,0.85);
+            padding: 2rem 1.5rem; max-width: 450px; width: 94%;
+            text-align: center; position: relative; z-index: 10;
+            animation: goyang 0.3s infinite alternate;
+        }
+        @keyframes goyang { 0% { transform: rotate(-1deg); } 100% { transform: rotate(1deg); } }
+
+        .teks-judul {
+            font-size: 1.4rem; line-height: 1.6;
+            color: #ff0055; text-shadow: 0 0 15px #ff0055, 0 0 30px rgba(255,0,85,0.5);
+            animation: berkedipCepat 0.4s infinite;
+            font-weight: bold;
+        }
+        .berkedip-cepat { animation: berkedipCepat 0.5s infinite; }
+        @keyframes berkedipCepat { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+        /* === Input Rahasia === */
+        .input-kunci {
+            width: 100%; background: transparent; border: 2px solid #39FF14;
+            color: #39FF14; padding: 1rem; text-align: center; font-size: 1.5rem;
+            letter-spacing: 12px; border-radius: 8px; outline: none;
+            font-family: inherit; margin: 1.5rem 0;
+            -webkit-text-security: disc;
+        }
+        .tombol-login {
+            width: 100%; background: linear-gradient(180deg, #ff0055 0%, #990033 100%);
+            color: #fff; border: none; padding: 1rem; font-weight: bold;
+            border-radius: 8px; box-shadow: 0 0 20px rgba(255,0,85,0.5);
+            cursor: pointer; transition: all 0.2s;
+            animation: denyut 1s infinite;
+        }
+        @keyframes denyut { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .tombol-login:hover { transform: scale(1.08); }
+
+        /* === Halaman Dalam === */
+        #isiUtama {
+            position: relative; z-index: 1; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 2rem;
+        }
+        .konten {
+            background: rgba(20,20,20,0.9); border-radius: 16px;
+            padding: 3rem; border: 1px solid rgba(57,255,20,0.25);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Latar -->
+    <canvas id="kanvasHujan"></canvas>
+
+    <!-- Emoji Paling Depan -->
+    <canvas id="kanvasEmoji"></canvas>
+
+    <!-- Layar Kunci -->
+    <div id="layarKunci">
+        <div class="scanline"></div>
+        <div class="bingkai">
+            <div class="text-5xl mb-3 berkedip-cepat">😹😹😹</div>
+            <h1 class="teks-judul mb-4">😹HAYOLO LAGI NGAPAIN😹</h1>
+            <p class="text-yellow-400/80 text-xs mb-5 berkedip-cepat">⚠️ SISTEM TIDAK DIKENAL ⚠️</p>
+
+            <p class="text-gray-400 text-sm">MASUKKAN KODE RAHASIA</p>
+            <input type="password" id="kodeInput" maxlength="3"
+                class="input-kunci" autocomplete="off" placeholder="•••">
+
+            <button onclick="bukaKunci()" class="tombol-login">
+                <i class="fa fa-unlock-alt mr-2"></i> MASUK
+            </button>
+
+            <p id="pesan" class="text-red-400 text-sm mt-5 h-5 tracking-wide"></p>
+        </div>
+    </div>
+
+    <!-- Halaman Dalam -->
+    <main id="isiUtama">
+        <div class="konten">
+            <h2 class="text-green-400 text-2xl mb-3">✅ BERHASIL</h2>
+            <p class="text-gray-400">Lanjutkan...</p>
+        </div>
+    </main>
+
+    <script>
+        // 🔒 Kunci: 777
+        const KUNCI = "777";
+        const layar = document.getElementById('layarKunci');
+        const pesan = document.getElementById('pesan');
+        let emojiAktif = true;
+        let butir = [];
+        let audioCtx;
+
+        // 🎵 SUARA CREEPY GENERATOR (tanpa file eksternal)
+        function mulaiSuaraCreepy() {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            function buatNada() {
+                if (!emojiAktif || !audioCtx) return;
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.connect(g); g.connect(audioCtx.destination);
+                o.type = 'sawtooth';
+                o.frequency.value = 60 + Math.random() * 90; // Rendah, seram
+                g.gain.value = 0.025; // Halus, tidak bising
+                o.start(); o.stop(audioCtx.currentTime + 1.2 + Math.random());
+                setTimeout(buatNada, 800 + Math.random() * 1200);
+            }
+            buatNada();
+        }
+        function stopSuara() { if(audioCtx) audioCtx.close(); }
+
+        // 1. Matriks Hijau
+        const cvsMatriks = document.getElementById('kanvasHujan');
+        const ctxMatriks = cvsMatriks.getContext('2d');
+        function ukurMatriks() { cvsMatriks.width = innerWidth; cvsMatriks.height = innerHeight; }
+        ukurMatriks(); addEventListener('resize', ukurMatriks);
+
+        const kar = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&?';
+        let posMatriks = Array(Math.ceil(cvsMatriks.width / 22)).fill(1);
+
+        function gambarMatriks() {
+            ctxMatriks.fillStyle = 'rgba(0,0,0,0.06)'; ctxMatriks.fillRect(0,0,cvsMatriks.width,cvsMatriks.height);
+            ctxMatriks.fillStyle = '#39FF14'; ctxMatriks.font = '15px monospace';
+            posMatriks.forEach((y,i)=>{
+                const ch = kar[Math.random()*kar.length|0];
+                ctxMatriks.fillText(ch, i*22, y*20);
+                if(y*20 > cvsMatriks.height && Math.random()>0.975) posMatriks[i]=0;
+                posMatriks[i]++;
+            });
+        }
+        setInterval(gambarMatriks, 50);
+
+        // 2. Hujan 😹
+        const cvsEmoji = document.getElementById('kanvasEmoji');
+        const ctxEmoji = cvsEmoji.getContext('2d');
+        function ukurEmoji() { cvsEmoji.width = innerWidth; cvsEmoji.height = innerHeight; }
+        ukurEmoji(); addEventListener('resize', ukurEmoji);
+
+        function tambah() {
+            if (!emojiAktif) return;
+            butir.push({
+                x: Math.random() * cvsEmoji.width,
+                y: -60 - Math.random() * 150,
+                ukuran: 30 + Math.random() * 50,
+                vx: Math.random() * 2 - 1,
+                vy: 5 + Math.random() * 6,
+                rot: Math.random() * Math.PI * 2,
+                vr: Math.random() * 0.15 - 0.07
+            });
+        }
+
+        function gambar() {
+            ctxEmoji.clearRect(0,0,cvsEmoji.width,cvsEmoji.height);
+            if (!emojiAktif) return;
+            ctxEmoji.textAlign = 'center'; ctxEmoji.textBaseline = 'middle';
+            for (let b of butir) {
+                b.x += b.vx; b.y += b.vy; b.rot += b.vr;
+                ctxEmoji.save(); ctxEmoji.translate(b.x, b.y); ctxEmoji.rotate(b.rot);
+                ctxEmoji.font = `${b.ukuran}px sans-serif`; ctxEmoji.fillText('😹', 0, 0);
+                ctxEmoji.restore();
+            }
+            butir = butir.filter(b => b.y < cvsEmoji.height + 80);
+        }
+        setInterval(tambah, 40); setInterval(gambar, 25);
+
+        // 3. Buka Kunci
+        function bukaKunci() {
+            const input = document.getElementById('kodeInput').value.trim();
+            pesan.textContent = '';
+            if (!input) return pesan.textContent = '[!] Masukkan!';
+
+            if (input === KUNCI) {
+                pesan.textContent = '[✓] BUKA...';
+                setTimeout(() => {
+                    layar.classList.add('selesai');
+                    emojiAktif = false;
+                    stopSuara(); // ⏹️ Matikan suara saat selesai
+                }, 700);
+            } else {
+                pesan.textContent = '[✗] SALAH!';
+                document.getElementById('kodeInput').value = '';
+                for(let i=0;i<20;i++) tambah();
+            }
+        }
+
+        // Mulai suara saat halaman diklik pertama kali (kebijakan browser)
+        document.addEventListener('click', function mulai() {
+            mulaiSuaraCreepy();
+            document.removeEventListener('click', mulai);
+        });
+        // Dukung Enter
+        document.getElementById('kodeInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter') bukaKunci();
+        });
+        addEventListener('contextmenu', e=>e.preventDefault());
+    </script>
+</body>
+</html>
